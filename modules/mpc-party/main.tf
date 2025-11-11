@@ -1,3 +1,5 @@
+variable "cluster_subnets" {}
+
 # ***************************************
 #  Data sources
 # ***************************************
@@ -14,8 +16,8 @@ data "aws_eks_cluster" "cluster" {
 }
 
 data "aws_subnet" "cluster_subnets" {
-  for_each = toset(data.aws_eks_cluster.cluster.vpc_config[0].subnet_ids)
-  id       = each.value
+  for_each = toset(var.cluster_subnets)
+  id       = each.key
 }
 
 # ***************************************
